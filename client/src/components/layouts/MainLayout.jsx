@@ -45,7 +45,6 @@ export const MainLayout = () => {
             <nav className="hidden gap-1 md:flex">
               <NavLink to={ROUTES.DASHBOARD} className={navItem}>Dashboard</NavLink>
               <NavLink to={ROUTES.COMPLAINTS} className={navItem}>Complaints</NavLink>
-              <NavLink to={ROUTES.COMPLAINT_NEW} className={navItem}>Submit</NavLink>
               {isAdmin(user?.role) && (
                 <NavLink to={ROUTES.ANALYTICS} className={navItem}>Analytics</NavLink>
               )}
