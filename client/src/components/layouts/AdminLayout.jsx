@@ -54,6 +54,7 @@ export const AdminLayout = () => {
 
   const navItems = [
     { label: 'Complaints', to: ROUTES.COMPLAINTS, icon: HiOutlineClipboardDocumentList },
+    { label: 'Analytics', to: ROUTES.ANALYTICS, icon: HiOutlineChartBar },
   ];
 
   const queueItems = [
