@@ -9,14 +9,12 @@ import { complaintApi } from '../api/complaint.api.js';
 import { Dropzone } from '../components/uploads/Dropzone.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Input } from '../components/ui/Input.jsx';
-import { COMPLAINT_CATEGORIES } from '../constants/complaint.js';
 import { ROUTES } from '../constants/routes.js';
 import { useFileUpload } from '../hooks/useFileUpload.js';
 
 const schema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters').max(200),
   description: z.string().min(10, 'Tell us more (10+ characters)').max(5000),
-  category: z.string().optional(),
   isAnonymous: z.boolean().optional(),
 });
 
@@ -42,13 +40,12 @@ export default function ComplaintForm() {
       console.log('FormData contents:', {
         title: formData.get('title'),
         description: formData.get('description'),
-        category: formData.get('category'),
         isAnonymous: formData.get('isAnonymous'),
         filesCount: upload.items.length,
       });
 
       const res = await complaintApi.create(formData);
-      toast.success('Complaint submitted!');
+      toast.success('Complaint submitted! AI is categorizing it...');
       navigate(ROUTES.COMPLAINT_DETAIL(res.data.complaint?._id ?? res.data._id));
     } catch (err) {
       console.error('Complaint submission error:', err.response?.data || err.message);
@@ -63,7 +60,7 @@ export default function ComplaintForm() {
       <div className="card">
         <h1 className="mb-1 text-xl font-semibold text-slate-900">Submit a complaint</h1>
         <p className="mb-6 text-sm text-slate-500">
-          The AI engine will classify and route it to the right department.
+          Our AI engine will automatically categorize your complaint and route it to the right department.
         </p>
 
         <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
@@ -84,18 +81,6 @@ export default function ComplaintForm() {
           </div>
 
           <div>
-            <label className="label" htmlFor="category">Category (optional — AI will infer)</label>
-            <select id="category" className="input" {...register('category')}>
-              <option value="">-- Let AI decide --</option>
-              {COMPLAINT_CATEGORIES.map((c) => (
-                <option key={c.value} value={c.value}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
             <p className="label">Media (images, audio, video)</p>
             <Dropzone
               items={upload.items}
@@ -109,6 +94,10 @@ export default function ComplaintForm() {
             <input type="checkbox" {...register('isAnonymous')} />
             Submit anonymously
           </label>
+
+          <div className="rounded-lg bg-blue-50 p-3 text-sm text-blue-700">
+            ℹ️ The AI system will automatically categorize your complaint to the appropriate department for faster resolution.
+          </div>
 
           <Button type="submit" loading={submitting} className="w-full">
             Submit complaint

@@ -56,7 +56,7 @@ export const AdminLayout = () => {
     { label: 'Overview', to: ROUTES.DASHBOARD, icon: HiOutlineSquares2X2 },
     { label: 'Classify Grievance', to: ROUTES.CLASSIFY, icon: HiOutlineAdjustmentsVertical, badge: '8' },
     { label: 'Analytics', to: ROUTES.ANALYTICS, icon: HiOutlineChartBar },
-    { label: 'My Complaints', to: ROUTES.COMPLAINTS, icon: HiOutlineClipboardDocumentList },
+    { label: 'Complaints', to: ROUTES.COMPLAINTS, icon: HiOutlineClipboardDocumentList },
   ];
 
   const queueItems = [
