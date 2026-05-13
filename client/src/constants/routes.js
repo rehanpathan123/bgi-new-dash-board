@@ -1,0 +1,16 @@
+export const ROUTES = Object.freeze({
+  HOME: '/',
+  LOGIN: '/login',
+  REGISTER: '/register',
+  DASHBOARD: '/dashboard',
+  COMPLAINTS: '/complaints',
+  COMPLAINT_NEW: '/complaints/new',
+  COMPLAINT_DETAIL: (id = ':id') => `/complaints/${id}`,
+  ADMIN: '/admin',
+  ANALYTICS: '/analytics',
+  CLASSIFY: '/classify',
+  PENDING: '/queue/pending',
+  RESOLVED: '/queue/resolved',
+  HIGH_PRIORITY: '/queue/high-priority',
+  NOT_FOUND: '*',
+});

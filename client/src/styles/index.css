@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+ *  Design tokens — declared as RGB triplets so Tailwind can use
+ *  `rgb(var(--color-x) / <alpha-value>)` and `bg-surface/60` etc.
+ * ============================================================ */
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --color-bg: 250 250 251;
+    --color-surface: 255 255 255;
+    --color-surface-2: 246 247 249;
+    --color-surface-3: 240 241 244;
+    --color-line: 226 229 234;
+    --color-line-strong: 209 213 220;
+
+    /* Foreground */
+    --color-fg: 17 24 39;
+    --color-fg-muted: 90 99 114;
+    --color-fg-subtle: 132 141 156;
+    --color-fg-inverse: 255 255 255;
+
+    /* Brand — refined indigo */
+    --color-brand-50: 238 242 255;
+    --color-brand-100: 224 231 255;
+    --color-brand-200: 199 210 254;
+    --color-brand-300: 165 180 252;
+    --color-brand-400: 129 140 248;
+    --color-brand-500: 99 102 241;
+    --color-brand-600: 79 70 229;
+    --color-brand-700: 67 56 202;
+    --color-brand-800: 55 48 163;
+    --color-brand-900: 49 46 129;
+
+    /* Semantic */
+    --color-success: 16 185 129;
+    --color-warning: 234 179 8;
+    --color-danger: 239 68 68;
+    --color-info: 59 130 246;
+
+    /* Shadows are RGB so dark mode can quiet them */
+    --color-shadow: 15 23 42;
+  }
+
+  .dark {
+    --color-bg: 9 11 16;
+    --color-surface: 16 19 26;
+    --color-surface-2: 22 26 35;
+    --color-surface-3: 28 33 44;
+    --color-line: 38 44 56;
+    --color-line-strong: 60 68 84;
+
+    --color-fg: 234 237 243;
+    --color-fg-muted: 161 168 184;
+    --color-fg-subtle: 113 122 138;
+    --color-fg-inverse: 9 11 16;
+
+    --color-brand-50: 34 31 78;
+    --color-brand-100: 49 46 129;
+    --color-brand-200: 67 56 202;
+    --color-brand-300: 79 70 229;
+    --color-brand-400: 99 102 241;
+    --color-brand-500: 129 140 248;
+    --color-brand-600: 165 180 252;
+    --color-brand-700: 199 210 254;
+    --color-brand-800: 224 231 255;
+    --color-brand-900: 238 242 255;
+
+    --color-success: 52 211 153;
+    --color-warning: 250 204 21;
+    --color-danger: 248 113 113;
+    --color-info: 96 165 250;
+
+    --color-shadow: 0 0 0;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Refined focus rings — only on keyboard nav */
+  :where(button, a, input, select, textarea, [tabindex]):focus {
+    outline: none;
+  }
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    @apply ring-2 ring-brand-500/50 ring-offset-2 ring-offset-bg;
+  }
+
+  ::selection {
+    @apply bg-brand-500/25 text-fg;
+  }
+}
+
+/* ============================================================
+ *  Component class shortcuts (back-compat with existing pages)
+ * ============================================================ */
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-all duration-fast ease-soft disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply btn bg-surface-2 text-fg hover:bg-surface-3;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:opacity-90;
+  }
+  .btn-ghost {
+    @apply btn text-fg-muted hover:bg-surface-2 hover:text-fg;
+  }
+
+  .card {
+    @apply rounded-xl border border-line bg-surface p-6 shadow-soft;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-fg shadow-xs transition-colors duration-fast placeholder:text-fg-subtle focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/25;
+  }
+
+  .label {
+    @apply mb-1 block text-sm font-medium text-fg;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-medium tracking-wide;
+  }
+
+  /* Shimmer used by Skeleton */
+  .shimmer {
+    background-image: linear-gradient(
+      90deg,
+      rgb(var(--color-surface-2)) 0%,
+      rgb(var(--color-surface-3)) 50%,
+      rgb(var(--color-surface-2)) 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  /* Glass / blurred chrome */
+  .glass {
+    @apply border border-line bg-surface/70 backdrop-blur-md;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--color-line-strong)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--color-line-strong));
+    border-radius: 999px;
+  }
+
+  .text-balance { text-wrap: balance; }
+}
