@@ -63,11 +63,6 @@ export const AdminLayout = () => {
     { label: 'High Priority', to: ROUTES.HIGH_PRIORITY, icon: HiOutlineBell, badge: '2' },
   ];
 
-  const departments = [
-    { label: 'Water Works', to: '/dept/water' },
-    { label: 'PWD / Roads', to: '/dept/roads' },
-  ];
-
   return (
     <div className="flex h-screen bg-[#F8FAFC] dark:bg-[#0F172A] overflow-hidden">
       {/* Sidebar */}
@@ -99,15 +94,6 @@ export const AdminLayout = () => {
             <div className="space-y-1">
               {queueItems.map((item) => (
                 <SidebarLink key={item.to} {...item}>{item.label}</SidebarLink>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <SectionTitle>Departments</SectionTitle>
-            <div className="space-y-1">
-              {departments.map((item) => (
-                <SidebarLink key={item.to} icon={HiOutlineCube} to={item.to}>{item.label}</SidebarLink>
               ))}
             </div>
           </div>
