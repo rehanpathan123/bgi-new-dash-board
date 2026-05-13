@@ -47,8 +47,8 @@ export default function ComplaintList() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Grievance Queue</h1>
-          <p className="text-sm font-medium text-slate-400 dark:text-slate-500 mt-1">Manage and track all submitted citizen complaints</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Grievances</h1>
+          <p className="text-sm font-medium text-slate-400 dark:text-slate-500 mt-1">Track and manage your submitted complaints</p>
         </div>
         <Link to={ROUTES.COMPLAINT_NEW} className="flex items-center gap-2 px-4 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-sm font-bold shadow-lg shadow-brand-500/20 transition-all">
           <HiOutlinePlus className="h-5 w-5" />

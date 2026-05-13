@@ -203,9 +203,9 @@ export const listComplaints = async ({ filter = {}, user }) => {
   if (userId) query.user = userId;
   if (mine && user) query.user = user._id;
 
-  // Citizens only see their own + public complaints
-  if (user && !isAdmin(user) && !mine) {
-    query.$or = [{ user: user._id }, { isPublic: true }];
+  // Citizens only see their own complaints
+  if (user && !isAdmin(user)) {
+    query.user = user._id;
   }
 
   if (dateFrom || dateTo) {
