@@ -53,9 +53,6 @@ export const AdminLayout = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const navItems = [
-    { label: 'Overview', to: ROUTES.DASHBOARD, icon: HiOutlineSquares2X2 },
-    { label: 'Classify Grievance', to: ROUTES.CLASSIFY, icon: HiOutlineAdjustmentsVertical, badge: '8' },
-    { label: 'Analytics', to: ROUTES.ANALYTICS, icon: HiOutlineChartBar },
     { label: 'Complaints', to: ROUTES.COMPLAINTS, icon: HiOutlineClipboardDocumentList },
   ];
 
@@ -135,19 +132,7 @@ export const AdminLayout = () => {
         <header className="h-16 flex-shrink-0 flex items-center justify-between px-8 bg-white dark:bg-[#1E293B] border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-8">
             <nav className="flex items-center gap-1">
-              {['Dashboard', 'Classify', 'Analytics'].map((tab) => (
-                <button
-                  key={tab}
-                  className={cn(
-                    "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200",
-                    (pathname.toLowerCase().includes(tab.toLowerCase()) || (tab === 'Dashboard' && pathname === ROUTES.DASHBOARD))
-                      ? "text-brand-500 bg-brand-500/10"
-                      : "text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-                  )}
-                >
-                  {tab}
-                </button>
-              ))}
+              {/* Navigation tabs removed */}
             </nav>
           </div>
 
