@@ -38,11 +38,21 @@ export default function ComplaintForm() {
       Object.entries(values).forEach(([k, v]) => v !== undefined && formData.append(k, v));
       upload.items.forEach((it) => formData.append('media', it.file));
 
+      // Debug: log formData contents
+      console.log('FormData contents:', {
+        title: formData.get('title'),
+        description: formData.get('description'),
+        category: formData.get('category'),
+        isAnonymous: formData.get('isAnonymous'),
+        filesCount: upload.items.length,
+      });
+
       const res = await complaintApi.create(formData);
       toast.success('Complaint submitted!');
       navigate(ROUTES.COMPLAINT_DETAIL(res.data.complaint?._id ?? res.data._id));
     } catch (err) {
-      toast.error(err.message);
+      console.error('Complaint submission error:', err.response?.data || err.message);
+      toast.error(err.response?.data?.message || err.message);
     } finally {
       setSubmitting(false);
     }
