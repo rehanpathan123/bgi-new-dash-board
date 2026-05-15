@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: grievance-api
+    env: node
+    plan: free
+    buildCommand: cd server && npm install
+    startCommand: cd server && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      - key: API_VERSION
+        value: v1
+      - key: MONGODB_URI
+        scope: run
+      - key: JWT_ACCESS_SECRET
+        scope: run
+      - key: JWT_REFRESH_SECRET
+        scope: run
+      - key: CLOUDINARY_CLOUD_NAME
+        scope: run
+      - key: CLOUDINARY_API_KEY
+        scope: run
+      - key: CLOUDINARY_API_SECRET
+        scope: run
+      - key: HF_API_KEY
+        scope: run
+      - key: AI_PROVIDER
+        value: huggingface
+      - key: LOG_LEVEL
+        value: info
+
+  - type: static_site
+    name: grievance-client
+    buildCommand: cd client && npm install && npm run build
+    staticPublishPath: client/dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://grievance-api.onrender.com/api/v1
