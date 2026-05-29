@@ -10,8 +10,7 @@
     "preview": "vite preview --port 5173",
     "lint": "eslint \"src/**/*.{js,jsx}\"",
     "lint:fix": "eslint \"src/**/*.{js,jsx}\" --fix",
-    "format": "prettier --write \"src/**/*.{js,jsx,json,css}\"",
-    "prepare": "husky || true"
+    "format": "prettier --write \"src/**/*.{js,jsx,json,css}\""
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",
