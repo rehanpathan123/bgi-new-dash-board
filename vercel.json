@@ -1,6 +1,6 @@
 {
-  "installCommand": "npm install --prefix client",
-  "buildCommand": "npm run build --prefix client",
+  "installCommand": "npm install --workspace @grievance/client --include-workspace-root",
+  "buildCommand": "npm run build --workspace @grievance/client",
   "outputDirectory": "client/dist",
   "rewrites": [
     {

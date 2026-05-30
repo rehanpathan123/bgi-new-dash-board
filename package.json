@@ -2,15 +2,19 @@
   "name": "ai-grievance-system",
   "version": "1.0.0",
   "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "description": "AI-Powered Citizen Grievance Classification & Redressal System (MERN)",
   "scripts": {
-    "setup": "npm install && npm install --prefix server && npm install --prefix client",
+    "setup": "npm install",
     "dev": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
-    "dev:server": "npm run dev --prefix server",
-    "dev:client": "npm run dev --prefix client",
-    "build": "npm run build --prefix client",
-    "start": "npm start --prefix server",
-    "lint": "npm run lint --prefix server && npm run lint --prefix client",
+    "dev:server": "npm run dev --workspace @grievance/server",
+    "dev:client": "npm run dev --workspace @grievance/client",
+    "build": "npm run build --workspace @grievance/client",
+    "start": "npm start --workspace @grievance/server",
+    "lint": "npm run lint --workspaces --if-present",
     "format": "prettier --write \"**/*.{js,jsx,json,md,css}\""
   },
   "devDependencies": {
