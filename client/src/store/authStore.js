@@ -37,30 +37,42 @@ export const useAuthStore = create((set, get) => ({
   login: async (credentials) => {
     set({ isLoading: true });
     try {
-      const { data } = await authApi.login(credentials);
-      get().setSession(data);
-      return data.user;
-    } finally {
+      const response = await authApi.login(credentials);
+      // Axios interceptor returns { success, message, data: { user, accessToken, refreshToken } }
+      const { data: sessionData } = response;
+      get().setSession(sessionData);
       set({ isLoading: false });
+      return sessionData.user;
+    } catch (error) {
+      set({ isLoading: false });
+      throw error;
     }
   },
 
   register: async (payload) => {
     set({ isLoading: true });
     try {
-      const { data } = await authApi.register(payload);
-      get().setSession(data);
-      return data.user;
-    } finally {
+      const response = await authApi.register(payload);
+      // Axios interceptor returns { success, message, data: { user, accessToken, refreshToken } }
+      const { data: sessionData } = response;
+      get().setSession(sessionData);
       set({ isLoading: false });
+      return sessionData.user;
+    } catch (error) {
+      set({ isLoading: false });
+      throw error;
     }
   },
 
-  setSession: ({ user, accessToken, refreshToken }) => {
+  setSession: (sessionData) => {
+    const { user, accessToken, refreshToken } = sessionData || {};
+    if (!user || !accessToken) {
+      throw new Error('Invalid session data: missing user or accessToken');
+    }
     storage.set(STORAGE_KEYS.USER, user);
     storage.set(STORAGE_KEYS.ACCESS_TOKEN, accessToken);
     if (refreshToken) storage.set(STORAGE_KEYS.REFRESH_TOKEN, refreshToken);
-    set({ user, accessToken, isAuthenticated: true });
+    set({ user, accessToken, isAuthenticated: true, isLoading: false });
     connectSocket();
   },
 
