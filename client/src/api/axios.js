@@ -4,8 +4,20 @@ import toast from 'react-hot-toast';
 import { env } from '../config/env.js';
 import { STORAGE_KEYS, storage } from '../utils/storage.js';
 
+// Ensure proper base URL configuration
+const getBaseURL = () => {
+  let baseURL = env.apiBaseUrl;
+  
+  // If it's a relative path, resolve it to absolute URL
+  if (baseURL.startsWith('/') && !baseURL.startsWith('//')) {
+    baseURL = `${window.location.protocol}//${window.location.host}${baseURL}`;
+  }
+  
+  return baseURL;
+};
+
 export const api = axios.create({
-  baseURL: env.apiBaseUrl,
+  baseURL: getBaseURL(),
   withCredentials: true,
   timeout: 30_000,
 });
