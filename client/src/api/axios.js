@@ -16,8 +16,20 @@ export const getBaseURL = () => {
   return baseURL;
 };
 
+const baseURL = getBaseURL();
+
+// Debug info - logs API configuration on app start
+if (typeof window !== 'undefined') {
+  console.log('🔧 API Configuration:', {
+    apiBaseUrl: env.apiBaseUrl,
+    resolvedBaseURL: baseURL,
+    isDev: import.meta.env.DEV,
+    hostname: window.location.hostname,
+  });
+}
+
 export const api = axios.create({
-  baseURL: getBaseURL(),
+  baseURL,
   withCredentials: true,
   timeout: 30_000,
 });
