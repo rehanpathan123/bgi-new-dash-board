@@ -74,11 +74,23 @@ export const registerUser = async ({ name, email, password, phone }, ctx = {}) =
   user.verificationToken = hashToken(verifyToken);
   user.verificationTokenExpires = new Date(Date.now() + 24 * 60 * 60 * 1000);
   await user.save();
-  await sendVerificationEmail({
-    to: user.email,
-    name: user.name,
-    verifyUrl: `${ctx.appUrl ?? env.corsOrigin}/verify-email?token=${verifyToken}`,
-  });
+  // Don't block registration if email delivery fails
+  try {
+    await sendVerificationEmail({
+      to: user.email,
+      name: user.name,
+      verifyUrl: `${ctx.appUrl ?? env.corsOrigin}/verify-email?token=${verifyToken}`,
+    });
+  } catch (e) {
+    audit(ACTIVITY_ACTIONS.USER_REGISTERED, {
+      actor: user,
+      ip: ctx.ip,
+      userAgent: ctx.userAgent,
+      success: false,
+      metadata: { reason: 'verification_email_failed', error: e?.message },
+    });
+  }
+
 
   const accessToken = issueAccessToken(user);
   const refreshToken = await issueRefreshToken(user, ctx);
